@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Adrián — Platzi</title>
+    <style>
+        /* --- Reset y Estilos Base --- */
+        :root {
+            --bg-color: #1a1a2e;
+            --card-color: #16213e;
+            --primary-color: #0f3460;
+            --accent-color: #e94560;
+            --text-color: #dcdcdc;
+            --text-muted-color: #a0a0a0;
+            --progress-bar-bg: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 1rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* --- Encabezado --- */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted-color);
+            font-size: 1.1rem;
+        }
+
+        /* --- Sección de Progreso y Controles --- */
+        .progress-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: var(--progress-bar-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            height: 28px;
+            border: 2px solid var(--primary-color);
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: width 0.5s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .control-btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Roadmap y Notas --- */
+        .roadmap-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .roadmap-card, .notes-card {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .roadmap-card h2, .notes-card h2 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item input[type="checkbox"] {
+            margin-right: 1rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+        
+        .task-item label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .task-item.completed label {
+            text-decoration: line-through;
+            color: var(--text-muted-color);
+        }
+        
+        .notes-list {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+
+        .notes-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .notes-list strong {
+            color: var(--accent-color);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            .container {
+                padding: 0.5rem;
+            }
+            header h1 {
+                font-size: 1.6rem;
+            }
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Roadmap Adrián — Platzi</h1>
+            <p>Frontend + Backend sin base universitaria</p>
+        </header>
+
+        <section class="progress-section">
+            <div class="progress-bar-container">
+                <div id="progressBar">0%</div>
+            </div>
+            <div class="controls">
+                <button id="resetBtn" class="control-btn">Reiniciar Progreso</button>
+                <button id="exportBtn" class="control-btn">Exportar .json</button>
+                <button id="importBtn" class="control-btn">Importar .json</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </section>
+
+        <main class="roadmap-grid" id="roadmapContainer">
+            <!-- El contenido del roadmap se generará aquí con JavaScript -->
+        </main>
+
+        <section class="notes-section" style="margin-top: 2.5rem;">
+            <article class="notes-card">
+                <h2>📘 Notas Platzi (Cursos Clave)</h2>
+                <ul class="notes-list">
+                    <li><strong>Fundamentos:</strong> Computación Básica, Matemáticas Básicas, Programación Básica.</li>
+                    <li><strong>Frontend:</strong> HTML y CSS, JavaScript Básico/Avanzado, React.js, TailwindCSS, Next.js.</li>
+                    <li><strong>Backend:</strong> Node.js, Express.js, PostgreSQL, MongoDB.</li>
+                    <li><strong>Extras:</strong> Patrones de Diseño, Entrevistas Técnicas, Inglés Básico.</li>
+                </ul>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Estructura de Datos del Roadmap ---
+            // Define las metas y tareas. El estado 'done' se cargará desde LocalStorage.
+            const initialRoadmapData = [
+                {
+                    title: "Meses 1-3: Fundamentos",
+                    tasks: [
+                        { id: 'm1_t1', text: 'Curso de Computación Básica' },
+                        { id: 'm1_t2', text: 'Curso de Fundamentos de Matemáticas' },
+                        { id: 'm1_t3', text: 'Curso de Inglés Básico (opcional)' },
+                        { id: 'm1_t4', text: 'Curso de Programación Básica' },
+                        { id: 'm1_t5', text: 'Proyecto: Mini página web personal (HTML + CSS)' },
+                    ]
+                },
+                {
+                    title: "Meses 4-6: Frontend Inicial",
+                    tasks: [
+                        { id: 'm2_t1', text: 'Curso de HTML y CSS' },
+                        { id: 'm2_t2', text: 'Curso de JavaScript Básico' },
+                        { id: 'm2_t3', text: 'Proyecto: Clonar una landing page sencilla' },
+                        { id: 'm2_t4', text: 'Proyecto: To-Do list con JS' },
+                    ]
+                },
+                {
+                    title: "Meses 7-9: Frontend Moderno",
+                    tasks: [
+                        { id: 'm3_t1', text: 'Curso de JavaScript Avanzado' },
+                        { id: 'm3_t2', text: 'Curso de React.js' },
+                        { id: 'm3_t3', text: 'Curso de TailwindCSS' },
+                        { id: 'm3_t4', text: 'Proyecto: App de notas con buscador' },
+                        { id: 'm3_t5', text: 'Proyecto: Clon de Twitter o Facebook Lite' },
+                    ]
+                },
+                {
+                    title: "Meses 10-12: Backend Básico",
+                    tasks: [
+                        { id: 'm4_t1', text: 'Curso de Node.js' },
+                        { id: 'm4_t2', text: 'Curso de Express.js' },
+                        { id: 'm4_t3', text: 'Curso de Bases de Datos con PostgreSQL' },
+                        { id: 'm4_t4', text: 'Proyecto: API REST (usuarios + login)' },
+                        { id: 'm4_t5', text: 'Proyecto: App fullstack: lista de tareas con login' },
+                    ]
+                }
+            ];
+
+            let roadmapState = {};
+
+            const roadmapContainer = document.getElementById('roadmapContainer');
+            const progressBar = document.getElementById('progressBar');
+            const resetBtn = document.getElementById('resetBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const importBtn = document.getElementById('importBtn');
+            const importFile = document.getElementById('importFile');
+
+            // --- Funciones Principales ---
+
+            /**
+             * Carga el estado del progreso desde LocalStorage.
+             * Si no hay estado guardado, inicializa uno nuevo.
+             */
+            function loadState() {
+                const savedState = localStorage.getItem('roadmapAdrianProgress');
+                if (savedState) {
+                    roadmapState = JSON.parse(savedState);
+                } else {
+                    // Inicializa el estado si no existe
+                    initialRoadmapData.forEach(month => {
+                        month.tasks.forEach(task => {
+                            roadmapState[task.id] = false; // Todas las tareas empiezan sin completar
+                        });
+                    });
+                }
+            }
+
+            /**
+             * Guarda el estado actual del progreso en LocalStorage.
+             */
+            function saveState() {
+                localStorage.setItem('roadmapAdrianProgress', JSON.stringify(roadmapState));
+            }
+
+            /**
+             * Renderiza las tarjetas y tareas del roadmap en el DOM.
+             */
+            function renderRoadmap() {
+                roadmapContainer.innerHTML = ''; // Limpia el contenedor
+                initialRoadmapData.forEach(month => {
+                    const card = document.createElement('article');
+                    card.className = 'roadmap-card';
+
+                    const title = document.createElement('h2');
+                    title.textContent = month.title;
+                    card.appendChild(title);
+
+                    const taskList = document.createElement('ul');
+                    taskList.className = 'task-list';
+
+                    month.tasks.forEach(task => {
+                        const isCompleted = roadmapState[task.id] || false;
+
+                        const taskItem = document.createElement('li');
+                        taskItem.className = 'task-item';
+                        if (isCompleted) {
+                            taskItem.classList.add('completed');
+                        }
+
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.id = task.id;
+                        checkbox.checked = isCompleted;
+                        checkbox.dataset.taskId = task.id;
+
+                        const label = document.createElement('label');
+                        label.htmlFor = task.id;
+                        label.textContent = task.text;
+
+                        taskItem.appendChild(checkbox);
+                        taskItem.appendChild(label);
+                        taskList.appendChild(taskItem);
+                    });
+
+                    card.appendChild(taskList);
+                    roadmapContainer.appendChild(card);
+                });
+                updateProgress();
+            }
+
+            /**
+             * Calcula y actualiza la barra de progreso global.
+             */
+            function updateProgress() {
+                const taskIds = Object.keys(roadmapState);
+                const totalTasks = taskIds.length;
+                if (totalTasks === 0) return;
+
+                const completedTasks = taskIds.filter(id => roadmapState[id]).length;
+                const percentage = Math.round((completedTasks / totalTasks) * 100);
+
+                progressBar.style.width = `${percentage}%`;
+                progressBar.textContent = `${percentage}% Completado`;
+            }
+
+            // --- Manejadores de Eventos ---
+
+            /**
+             * Maneja el cambio de estado de un checkbox.
+             * @param {Event} e - El evento de cambio.
+             */
+            function handleTaskChange(e) {
+                if (e.target.matches('input[type="checkbox"]')) {
+                    const taskId = e.target.dataset.taskId;
+                    roadmapState[taskId] = e.target.checked;
+                    
+                    // Actualiza la clase 'completed' para el estilo visual
+                    const taskItem = e.target.closest('.task-item');
+                    if (e.target.checked) {
+                        taskItem.classList.add('completed');
+                    } else {
+                        taskItem.classList.remove('completed');
+                    }
+
+                    saveState();
+                    updateProgress();
+                }
+            }
+            
+            /**
+             * Reinicia todo el progreso a cero.
+             */
+            function resetProgress() {
+                // Pide confirmación para evitar reinicios accidentales
+                if (confirm('¿Estás seguro de que quieres reiniciar todo tu progreso? Esta acción no se puede deshacer.')) {
+                    Object.keys(roadmapState).forEach(id => {
+                        roadmapState[id] = false;
+                    });
+                    saveState();
+                    renderRoadmap(); // Vuelve a renderizar para actualizar visualmente los checkboxes
+                }
+            }
+
+            /**
+             * Exporta el estado actual como un archivo JSON.
+             */
+            function exportProgress() {
+                const dataStr = JSON.stringify(roadmapState, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'roadmap_adrian_progreso.json';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+
+            /**
+             * Importa el progreso desde un archivo JSON.
+             */
+            function importProgress() {
+                importFile.click(); // Abre el selector de archivos
+            }
+
+            function handleFileImport(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const importedState = JSON.parse(event.target.result);
+                        // Valida que el archivo importado tenga una estructura similar
+                        const currentStateKeys = Object.keys(roadmapState);
+                        const importedStateKeys = Object.keys(importedState);
+
+                        if (currentStateKeys.every(key => importedStateKeys.includes(key))) {
+                            roadmapState = importedState;
+                            saveState();
+                            renderRoadmap();
+                            alert('¡Progreso importado con éxito!');
+                        } else {
+                            alert('Error: El archivo JSON no parece ser compatible.');
+                        }
+                    } catch (error) {
+                        alert('Error al leer el archivo. Asegúrate de que es un JSON válido.');
+                        console.error("Error parsing JSON:", error);
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+
+            // --- Inicialización ---
+            function init() {
+                loadState();
+                renderRoadmap();
+
+                // Añadir listeners
+                roadmapContainer.addEventListener('change', handleTaskChange);
+                resetBtn.addEventListener('click', resetProgress);
+                exportBtn.addEventListener('click', exportProgress);
+                importBtn.addEventListener('click', importProgress);
+                importFile.addEventListener('change', handleFileImport);
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
